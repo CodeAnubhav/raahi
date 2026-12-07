@@ -401,6 +401,10 @@
     .input::placeholder { color: color-mix(in srgb, var(--ink-2) 75%, transparent); }
     .input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pink) 35%, transparent); }
     .input[aria-invalid="true"] { border-color: var(--pink-ink); }
+    select.input { appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 44px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%234b5a52' stroke-width='1.8'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 18px center; }
+    select.input:invalid { color: color-mix(in srgb, var(--ink-2) 75%, transparent); }
     textarea.input { min-height: 96px; resize: vertical; line-height: 1.5; }
     .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .err { display: block; font-size: 14px; color: var(--pink-ink); margin-top: 6px; font-weight: 500; }
@@ -508,7 +512,7 @@
           <dl class="pass-grid">
             <div><dt>Next batch</dt><dd data-bind="nextBatch">17 to 21 Dec</dd></div>
             <div><dt>Departs</dt><dd data-bind="nextDepart">Thu 17 Dec, 7 pm</dd></div>
-            <div><dt>Group</dt><dd data-bind="group">16 people, 8 + 8</dd></div>
+            <div><dt>Group</dt><dd data-bind="group">15 people, balanced</dd></div>
             <div><dt>Leave needed</dt><dd data-bind="nextLeave">Just Fri 18 Dec</dd></div>
           </dl>
           <div class="pass-tear">
@@ -539,7 +543,7 @@
         </div>
         <ul class="foryou-list">
           <li><i class="ph ph-laptop" aria-hidden="true"></i><div><strong>You work in a corporate or a startup</strong><span>Most raahis are 22 to 30 and a year or five into work.</span></div></li>
-          <li><i class="ph ph-users-three" aria-hidden="true"></i><div><strong>You want people, not just places</strong><span>16 screened strangers, an equal split of men and women.</span></div></li>
+          <li><i class="ph ph-users-three" aria-hidden="true"></i><div><strong>You want people, not just places</strong><span>15 screened strangers, a roughly equal split of men and women.</span></div></li>
           <li><i class="ph ph-calendar-check" aria-hidden="true"></i><div><strong>You can take one Friday off</strong><span>Leave Thursday night, back in Delhi before work on Monday.</span></div></li>
           <li><i class="ph ph-hand-heart" aria-hidden="true"></i><div><strong>You want zero planning</strong><span>Bus, stay, route, meals and the group chat are on us.</span></div></li>
         </ul>
@@ -817,7 +821,7 @@
         <p class="lede">Most women on Raahi trips book solo. These are the rules every batch runs on.</p>
         <div class="safe-grid">
           <div class="safe-item"><i class="ph ph-identification-card" aria-hidden="true"></i><h3>Everyone is screened</h3><p>We check every applicant's socials and call shortlisted people before confirming. If something feels off, they don't get a seat.</p></div>
-          <div class="safe-item"><i class="ph ph-gender-female" aria-hidden="true"></i><h3>Equal split, separate rooms</h3><p>8 women and 8 men per batch. Rooms are always women-only or men-only.</p></div>
+          <div class="safe-item"><i class="ph ph-gender-female" aria-hidden="true"></i><h3>Balanced group, separate rooms</h3><p>A roughly equal split of women and men in every batch. Rooms are always women-only or men-only.</p></div>
           <div class="safe-item"><i class="ph ph-shield-check" aria-hidden="true"></i><h3>ID check at boarding</h3><p>Government ID matched to the booking name. No ID, no boarding.</p></div>
           <div class="safe-item"><i class="ph ph-users-three" aria-hidden="true"></i><h3>Buddy rule on trails</h3><p>One captain leads, one sweeps at the back. Nobody walks alone on treks or after dark.</p></div>
           <div class="safe-item"><i class="ph ph-moon-stars" aria-hidden="true"></i><h3>No alcohol on the road</h3><p>Nothing on the bus. Bonfires wind down by midnight.</p></div>
@@ -884,7 +888,7 @@
             <p class="price-sub">per person + 5% GST, triple sharing</p>
             <ul>
               <li><i class="ph ph-check" aria-hidden="true"></i>Delhi to Delhi, everything on the plan</li>
-              <li><i class="ph ph-check" aria-hidden="true"></i>16 screened people, 8 + 8</li>
+              <li><i class="ph ph-check" aria-hidden="true"></i>15 screened people, balanced women and men</li>
               <li><i class="ph ph-check" aria-hidden="true"></i>One leave day at most</li>
             </ul>
             <div class="fee" data-show="fee">
@@ -987,6 +991,15 @@
                 </div>
               </div>
               <div class="field">
+                <label for="f-heard">Where did you hear about us?</label>
+                <select class="input" id="f-heard" name="heard" required aria-describedby="e-heard"><option value="" disabled selected>Pick one</option><option value="INSTAGRAM AD">Instagram ad</option><option value="INSTAGRAM">Instagram (not an ad)</option><option value="CREATOR">A creator or influencer</option><option value="FRIEND">A friend / word of mouth</option><option value="WHATSAPP">WhatsApp group or forward</option><option value="FACEBOOK">Facebook</option><option value="LINKEDIN">LinkedIn</option><option value="X">X (Twitter)</option><option value="REDDIT">Reddit</option><option value="GOOGLE">Google search</option><option value="OTHER">Somewhere else</option></select>
+                <span class="err" id="e-heard" aria-live="polite"></span>
+              </div>
+              <div class="field" id="heard-wrap" hidden>
+                <label for="f-heard-detail" id="heard-label">Tell us more</label>
+                <input class="input" id="f-heard-detail" name="heardDetail" type="text" maxlength="120" />
+              </div>
+              <div class="field">
                 <label for="f-social">Instagram or LinkedIn</label>
                 <input class="input" id="f-social" name="social" type="text" autocomplete="off" spellcheck="false" placeholder="@yourhandle" required aria-describedby="h-social e-social" />
                 <span class="err" id="h-social" style="color:var(--ink-2);font-weight:400">Used only for screening.</span>
@@ -1059,7 +1072,7 @@
       upiId: '9582405745@pthdfc',
       upiName: 'Raahi',
       instagram: 'raahiclub_in',
-      seats: 16,                   // 8 women + 8 men
+      seats: 15,                   // roughly equal women and men
       captains: {
         one: { name: 'Captain A', line: 'Runs the route, the timings and the weather checks. If the pass is closed, he already has plan B.' },
         two: { name: 'Captain B', line: "Runs the Room Draft, the bonfire and the photo dump. You'll get better photos of yourself than you've taken all year." }
@@ -1083,13 +1096,45 @@
       if (ref) localStorage.setItem('raahi_creator_ref', ref);
     } catch (e) {}
 
+    // --- LEAD SOURCE TRACKING: saves UTM tags from ad links (latest visit wins) --- //
+    const RAAHI_UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
+    function raahiSaveUtm() {
+      try {
+        const q = new URLSearchParams(location.search);
+        if (RAAHI_UTM_KEYS.some(k => q.get(k))) {
+          const u = {}; RAAHI_UTM_KEYS.forEach(k => { u[k] = q.get(k) || ''; });
+          u.landing = location.pathname || '/';
+          localStorage.setItem('raahi_utm', JSON.stringify(u));
+        }
+      } catch (e) {}
+    }
+    function raahiGetUtm() {
+      try { return JSON.parse(localStorage.getItem('raahi_utm') || '{}'); } catch (e) { return {}; }
+    }
+    raahiSaveUtm();
+    const HEARD_DETAIL = { CREATOR: 'Which creator? (name or code)', FRIEND: 'Who told you? (optional)', OTHER: 'Where?', WHATSAPP: 'Which group? (optional)' };
+    function raahiHeardSetup(sel, wrap, detail, label) {
+      const sync = () => {
+        const hint = HEARD_DETAIL[sel.value];
+        wrap.hidden = !hint;
+        if (hint) { label.textContent = hint; detail.placeholder = hint.replace(/\s*\(.*\)/, ''); }
+      };
+      sel.addEventListener('change', sync);
+      try {
+        const ref = localStorage.getItem('raahi_creator_ref');
+        if (ref && !sel.value) { sel.value = 'CREATOR'; detail.value = ref; }
+      } catch (e) {}
+      sync();
+    }
+    // ------------------------------------------------------------------------------ //
+
     // Bind config values into the page
     const next = CONFIG.batches[0];
     const bind = (key, val) => $$(`[data-bind="${key}"]`).forEach(el => { el.textContent = val; });
     bind('price', rupee(CONFIG.price));
     bind('fee', rupee(CONFIG.bookingFee));
     bind('upi', CONFIG.upiId);
-    bind('group', `${CONFIG.seats} people, ${CONFIG.seats / 2} + ${CONFIG.seats / 2}`);
+    bind('group', `${CONFIG.seats} people, balanced`);
     bind('cap1Name', CONFIG.captains.one.name); bind('cap1Line', CONFIG.captains.one.line);
     bind('cap2Name', CONFIG.captains.two.name); bind('cap2Line', CONFIG.captains.two.line);
     if (next) {
@@ -1198,6 +1243,7 @@
       let ok = true, first = null;
       const fail = (id, m) => { ok = err(id, m) && ok; if (m && !first) first = id; };
       fail('batch', radio('batch') ? '' : 'Pick a batch, or “Later batch”.');
+      fail('heard', val('heard') ? '' : 'Pick one. It tells us which posts are working.');
       fail('social', val('social').length < 3 ? 'Add a handle or profile link so we can screen the group.' : '');
       if (first) { const el = first === 'batch' ? $('#batch-pick input') : $('#f-' + first); el.focus(); }
       return ok;
@@ -1213,6 +1259,8 @@
     ['name', 'mobile', 'age', 'social'].forEach(id => $('#f-' + id).addEventListener('input', () => err(id, '')));
     $$('input[name="gender"]').forEach(r => r.addEventListener('change', () => err('gender', '')));
     pick.addEventListener('change', () => err('batch', ''));
+    $('#f-heard').addEventListener('change', () => err('heard', ''));
+    raahiHeardSetup($('#f-heard'), $('#heard-wrap'), $('#f-heard-detail'), $('#heard-label'));
 
     let sending = false;
     form.addEventListener('submit', async e => {
@@ -1222,6 +1270,7 @@
       const b = CONFIG.batches.find(x => x.id === radio('batch'));
       let referral = 'Direct';
       try { referral = localStorage.getItem('raahi_creator_ref') || 'Direct'; } catch (er) {}
+      const utm = raahiGetUtm();
       const payload = {
         source: CONFIG.source,
         name: val('name'),
@@ -1234,6 +1283,13 @@
         destination: `${CONFIG.tripName} | Batch: ${b ? b.label : 'Later batch'}`,
         social: val('social'),
         looking: '',
+        heardFrom: val('heard'),
+        heardFromDetail: $('#heard-wrap').hidden ? '' : val('heard-detail'),
+        utmSource: utm.utm_source || '',
+        utmMedium: utm.utm_medium || '',
+        utmCampaign: utm.utm_campaign || '',
+        utmContent: utm.utm_content || '',
+        landingPage: utm.landing || location.pathname || '/shoja',
         timestamp: new Date().toISOString(),
         referral,
         paymentStatus: CONFIG.bookingFee ? 'Pending Verification' : 'N/A'
