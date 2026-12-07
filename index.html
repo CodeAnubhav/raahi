@@ -1292,6 +1292,25 @@
       letter-spacing: .06em
     }
 
+    .f-select {
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23fafaf8' stroke-opacity='.6' stroke-width='1.6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 20px center;
+      padding-right: 48px;
+    }
+
+    .f-select:invalid {
+      color: rgba(255, 255, 255, .25)
+    }
+
+    .f-select option {
+      background: var(--black);
+      color: var(--white)
+    }
+
     /* ─── FOOTER ─── */
 
     .footer {
@@ -1482,7 +1501,7 @@
       We match you with strangers and send you to the mountains. All you need to do is show up.
     </p>
 
-    <p class="hero-micro"><span id="count-txt">248</span> people already on the waitlist · <span>Only 10 spots per
+    <p class="hero-micro"><span id="count-txt">248</span> people already on the waitlist · <span>Only 15 spots per
         trip</span></p>
 
     <div class="proof-row">
@@ -1519,8 +1538,8 @@
   <div id="stats" aria-label="Raahi Club at a glance">
     <div class="stats-grid">
       <div class="stat-cell reveal">
-        <div class="stat-num"><em>10</em></div>
-        <div class="stat-desc">Strangers per expedition.<br />5 women · 5 men.</div>
+        <div class="stat-num"><em>15</em></div>
+        <div class="stat-desc">Strangers per trip.<br />A roughly equal split of women and men.</div>
       </div>
       <div class="stat-cell reveal">
         <div class="stat-num"><em id="stat-count">0</em></div>
@@ -1548,7 +1567,7 @@
       <div class="how-card reveal">
         <span class="how-num">02 — The match</span>
         <div class="how-title">We do the chemistry check.</div>
-        <p class="how-body">We pair 5 women and 5 men whose energies collide in the best way. Not just compatible
+        <p class="how-body">We put together a balanced group of women and men whose energies collide in the best way. Not just compatible
           actually interesting. The kind of people who make stories happen at 3am on a mountain road.</p>
       </div>
       <div class="how-card reveal">
@@ -1690,7 +1709,7 @@
           is designed to let your guard down.</p>
       </div>
       <div class="safe-pill reveal">
-        <span class="dot"></span> 24/7 LIVE MONITORING
+        <span class="dot"></span> WOMEN-FIRST SAFETY RULES
       </div>
     </div>
 
@@ -1744,27 +1763,10 @@
 
   <section id="testi">
     <span class="section-label reveal">From the crew</span>
-    <h2 class="section-heading reveal">They came as strangers.<br /><em>Left as something else.</em></h2>
-    <div class="testi-grid">
-      <div class="testi-card reveal">
-        <div class="testi-stars">★★★★★</div>
-        <p class="testi-quote">"It wasn't just a trip. It was a total system overhaul. Met my co-founder somewhere
-          between Kasol and Kheerganga."</p>
-        <div class="testi-author"><strong>Arjun, 26</strong>Bangalore · Kasol trip, Nov 2025</div>
-      </div>
-      <div class="testi-card reveal">
-        <div class="testi-stars">★★★★★</div>
-        <p class="testi-quote">"I came for the mountains. Left with three people I'll know forever. And one I know a lot
-          better."</p>
-        <div class="testi-author"><strong>Riya, 24</strong>Mumbai · Manali trip, Dec 2025</div>
-      </div>
-      <div class="testi-card reveal">
-        <div class="testi-stars">★★★★★</div>
-        <p class="testi-quote">"Raahi doesn't manufacture moments. It just puts the right people in the right place and
-          gets out of the way."</p>
-        <div class="testi-author"><strong>Priya, 27</strong>Hyderabad · Udaipur trip, Jan 2025</div>
-      </div>
-    </div>
+    <h2 class="section-heading reveal">Batch 01 leaves 17 December.<br /><em>Their stories land here next.</em></h2>
+    <p class="reveal" style="font-size:16px;color:var(--muted);font-weight:300;line-height:1.7;max-width:520px;margin-top:24px">
+      We're new, so we won't fake reviews. Want to be in the first group people read about? <a href="shoja.html" style="color:var(--black)">See the Shoja trip</a>.
+    </p>
   </section>
 
   <section id="apply">
@@ -1848,6 +1850,12 @@
       </div>
 
       <div class="form-step" id="fs3">
+        <label class="f-label" for="f-heard">Where did you hear about us?</label>
+        <select class="f-input f-select" id="f-heard"><option value="" disabled selected>Pick one</option><option value="INSTAGRAM AD">Instagram ad</option><option value="INSTAGRAM">Instagram (not an ad)</option><option value="CREATOR">A creator or influencer</option><option value="FRIEND">A friend / word of mouth</option><option value="WHATSAPP">WhatsApp group or forward</option><option value="FACEBOOK">Facebook</option><option value="LINKEDIN">LinkedIn</option><option value="X">X (Twitter)</option><option value="REDDIT">Reddit</option><option value="GOOGLE">Google search</option><option value="OTHER">Somewhere else</option></select>
+        <div id="heard-wrap" hidden>
+          <label class="f-label" for="f-heard-detail" id="heard-label">Tell us more</label>
+          <input class="f-input" id="f-heard-detail" type="text" maxlength="120" />
+        </div>
         <label class="f-label">Preferred destination</label>
         <input class="f-input" id="f-dest" type="text" placeholder="Shoja, Manali, Spiti..." />
         <label class="f-label">Instagram (optional)</label>
@@ -1915,6 +1923,39 @@
       localStorage.setItem('raahi_creator_ref', incomingRef);
     }
     // ----------------------------------- //
+
+    // --- LEAD SOURCE TRACKING: saves UTM tags from ad links (latest visit wins) --- //
+    const RAAHI_UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
+    function raahiSaveUtm() {
+      try {
+        const q = new URLSearchParams(location.search);
+        if (RAAHI_UTM_KEYS.some(k => q.get(k))) {
+          const u = {}; RAAHI_UTM_KEYS.forEach(k => { u[k] = q.get(k) || ''; });
+          u.landing = location.pathname || '/';
+          localStorage.setItem('raahi_utm', JSON.stringify(u));
+        }
+      } catch (e) {}
+    }
+    function raahiGetUtm() {
+      try { return JSON.parse(localStorage.getItem('raahi_utm') || '{}'); } catch (e) { return {}; }
+    }
+    raahiSaveUtm();
+    const HEARD_DETAIL = { CREATOR: 'Which creator? (name or code)', FRIEND: 'Who told you? (optional)', OTHER: 'Where?', WHATSAPP: 'Which group? (optional)' };
+    function raahiHeardSetup(sel, wrap, detail, label) {
+      const sync = () => {
+        const hint = HEARD_DETAIL[sel.value];
+        wrap.hidden = !hint;
+        if (hint) { label.textContent = hint; detail.placeholder = hint.replace(/\s*\(.*\)/, ''); }
+      };
+      sel.addEventListener('change', sync);
+      try {
+        const ref = localStorage.getItem('raahi_creator_ref');
+        if (ref && !sel.value) { sel.value = 'CREATOR'; detail.value = ref; }
+      } catch (e) {}
+      sync();
+    }
+    // ------------------------------------------------------------------------------ //
+    raahiHeardSetup(document.getElementById('f-heard'), document.getElementById('heard-wrap'), document.getElementById('f-heard-detail'), document.getElementById('heard-label'));
 
     gsap.registerPlugin(ScrollTrigger);
 
@@ -2021,6 +2062,7 @@
       const btn = document.getElementById('fsub');
       const err = document.getElementById('ferr');
 
+      const utm = raahiGetUtm();
       const payload = {
         source: "Home Page",
         name: document.getElementById('f-name').value.trim(),
@@ -2031,6 +2073,13 @@
         personality,
         why: document.getElementById('f-why').value.trim(),
         destination: document.getElementById('f-dest').value.trim(),
+        heardFrom: document.getElementById('f-heard').value,
+        heardFromDetail: document.getElementById('heard-wrap').hidden ? '' : document.getElementById('f-heard-detail').value.trim(),
+        utmSource: utm.utm_source || '',
+        utmMedium: utm.utm_medium || '',
+        utmCampaign: utm.utm_campaign || '',
+        utmContent: utm.utm_content || '',
+        landingPage: utm.landing || location.pathname || '/',
         social: document.getElementById('f-social').value.trim(),
         looking: document.getElementById('f-looking').value.trim(),
 
@@ -2046,6 +2095,11 @@
         alert('Please fill in all required fields (Name, Age, Mobile).');
         return;
       }
+      if (!payload.heardFrom) {
+        alert('Tell us where you heard about Raahi. It helps us a lot.');
+        document.getElementById('f-heard').focus();
+        return;
+      }
 
       btn.classList.add('loading');
       err.classList.remove('show');
@@ -2054,7 +2108,7 @@
         await fetch(SCRIPT_URL, {
           method: 'POST',
           mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         });
         showSuccess();
